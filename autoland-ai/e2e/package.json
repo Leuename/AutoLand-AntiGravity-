@@ -1,0 +1,19 @@
+{
+  "name": "autoland-e2e",
+  "version": "1.0.0",
+  "description": "E2E Test Suite for AutoLand AI",
+  "scripts": {
+    "test": "playwright test",
+    "test:tier1": "playwright test src/specs/tier1_coverage",
+    "test:tier2": "playwright test src/specs/tier2_boundary",
+    "test:tier3": "playwright test src/specs/tier3_cross_feature",
+    "test:tier4": "playwright test src/specs/tier4_scenarios",
+    "test:ui": "playwright test --ui"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@playwright/test": "^1.44.1",
+    "@types/node": "^20.14.8",
+    "typescript": "^5.4.5"
+  }
+}
