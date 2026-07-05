@@ -25,8 +25,8 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "postgresql+asyncpg://postgres:postgrespassword@db:5432/autoland"
     REDIS_URL: str = "redis://redis:6379/0"
 
-    # JWT Settings
-    SECRET_KEY: str = "SECRET_KEY_PLACEHOLDER_DO_NOT_USE_IN_PRODUCTION"
+    # JWT Settings - Fallback provided so build does not crash if missing from .env
+    SECRET_KEY: str = "dummy_secret_key_for_local_demo"
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
 

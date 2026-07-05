@@ -14,8 +14,12 @@ from app.agents.rag import get_embedding, retrieve_documents
 logger = logging.getLogger(__name__)
 
 import os
-# Apply instructor patch
-client = instructor.apatch(AsyncOpenAI(api_key=os.environ.get("OPENAI_API_KEY", "dummy_key")))
+# Use a fallback key so the application doesn't crash on startup during local demo
+api_key = os.environ.get("OPENAI_API_KEY", "dummy_key")
+base_url = os.environ.get("OPENAI_BASE_URL", "https://api.openmodel.app/v1")
+
+# Use instructor.from_openai instead of the deprecated apatch for modern instructor versions
+client = instructor.from_openai(AsyncOpenAI(api_key=api_key, base_url=base_url))
 
 # --- Pydantic Models for Instructor ---
 

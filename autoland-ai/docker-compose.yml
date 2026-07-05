@@ -1,3 +1,4 @@
+# docker-compose.yml
 version: '3.8'
 
 services:
@@ -48,11 +49,8 @@ services:
       - "8000:8000"
     volumes:
       - ./backend:/app
-    environment:
-      - PROJECT_NAME=AutoLand AI
-      - DATABASE_URL=postgresql+asyncpg://postgres:postgrespassword@db:5432/autoland
-      - REDIS_URL=redis://redis:6379/0
-      - CORS_ORIGINS=["http://localhost:3000"]
+    env_file:
+      - .env
     depends_on:
       db:
         condition: service_healthy
@@ -70,9 +68,8 @@ services:
     command: celery -A app.tasks.celery_app.celery worker --beat --loglevel=info
     volumes:
       - ./backend:/app
-    environment:
-      - DATABASE_URL=postgresql+asyncpg://postgres:postgrespassword@db:5432/autoland
-      - REDIS_URL=redis://redis:6379/0
+    env_file:
+      - .env
     depends_on:
       db:
         condition: service_healthy
@@ -92,8 +89,8 @@ services:
     volumes:
       - ./frontend:/app
       - /app/node_modules
-    environment:
-      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    env_file:
+      - .env
     depends_on:
       - backend
     networks:
